@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="hero-section mb-5 text-center">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-stethoscope text-primary me-3"></i>DoctorApp
+            </h1>
+            <p class="lead mb-4">Современная система онлайн-записи на прием к врачу</p>
+            
+            {% if user.is_authenticated %}
+                <div class="welcome-card">
+                    <div class="alert alert-success">
+                        <h5>
+                            <i class="fas fa-user me-2"></i>Добро пожаловать, {{ user.username }}!
+                        </h5>
+                        <p class="mb-0">
+                            Вы вошли как 
+                            <span class="badge {% if user.userprofile.user_type == 'patient' %}bg-primary{% else %}bg-success{% endif %}">
+                                {% if user.userprofile.user_type == 'patient' %}Пациент{% else %}Врач{% endif %}
+                            </span>
+                        </p>
+                    </div>
+                    
+                    <div class="quick-actions mt-4">
+                        {% if user.userprofile.user_type == 'patient' %}
+                            <a href="{% url 'appointments:doctor_list' %}" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-search me-2"></i>Найти врача
+                            </a>
+                            <a href="{% url 'appointments:my_appointments' %}" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-calendar-alt me-2"></i>Мои записи
+                            </a>
+                        {% elif user.userprofile.user_type == 'doctor' %}
+                            <a href="{% url 'appointments:my_appointments' %}" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-list-alt me-2"></i>Мои приемы
+                            </a>
+                            <a href="{% url 'appointments:manage_schedule' %}" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-clock me-2"></i>Управление расписанием
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="cta-section">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="cta-buttons mb-5">
+                                <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Войти в систему
+                                </a>
+                                <a href="{% url 'appointments:register' %}" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+                                </a>
+                            </div>
+                            
+                            <div class="features row">
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-card p-4 h-100">
+                                        <i class="fas fa-user-injured fa-3x text-primary mb-3"></i>
+                                        <h5>Для пациентов</h5>
+                                        <p class="text-muted">Удобная онлайн-запись к врачам в любое время</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-card p-4 h-100">
+                                        <i class="fas fa-user-md fa-3x text-success mb-3"></i>
+                                        <h5>Для врачей</h5>
+                                        <p class="text-muted">Управление расписанием и приемами пациентов</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-card p-4 h-100">
+                                        <i class="fas fa-laptop-medical fa-3x text-info mb-3"></i>
+                                        <h5>Онлайн</h5>
+                                        <p class="text-muted">Доступно 24/7 с любого устройства</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        padding: 2rem 0;
+    }
+    .feature-card {
+        border: 1px solid #e9ecef;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .quick-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    @media (max-width: 768px) {
+        .quick-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+        .quick-actions .btn {
+            width: 100%;
+            max-width: 300px;
+        }
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+        .cta-buttons .btn {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+</style>
+{% endblock %}

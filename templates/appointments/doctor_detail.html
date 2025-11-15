@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="fas fa-user-md fa-3x text-primary"></i>
+                </div>
+                <h4>Доктор {{ doctor.user_profile.user.get_full_name }}</h4>
+                <h6 class="text-muted">{{ doctor.specialization.name }}</h6>
+                <p class="mt-3">
+                    <i class="fas fa-briefcase me-2"></i>Опыт: {{ doctor.experience }} лет
+                </p>
+                {% if doctor.bio %}
+                    <div class="mt-3">
+                        <h6>О враче:</h6>
+                        <p class="text-muted">{{ doctor.bio }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt me-2"></i>Доступные слоты для записи
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if slots_by_date %}
+                    {% for date, slots in slots_by_date.items %}
+                    <div class="mb-4">
+                        <h6 class="text-primary">{{ date|date:"d.m.Y" }} ({{ date|date:"l" }})</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for slot in slots %}
+                            <a href="{% url 'appointments:book_appointment' slot.id %}" 
+                               class="btn btn-outline-primary time-slot">
+                                <i class="fas fa-clock me-1"></i>
+                                {{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% if not forloop.last %}<hr>{% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-calendar-times fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">Нет доступных слотов для записи на ближайшие 7 дней.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

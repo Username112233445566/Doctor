@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Запись на прием</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6>Информация о приеме:</h6>
+                    <p class="mb-1"><strong>Врач:</strong> {{ slot.doctor.user_profile.user.get_full_name }}</p>
+                    <p class="mb-1"><strong>Дата:</strong> {{ slot.date|date:"d.m.Y" }}</p>
+                    <p class="mb-0"><strong>Время:</strong> {{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="symptoms" class="form-label">Опишите симптомы (необязательно)</label>
+                        <textarea class="form-control" id="symptoms" name="symptoms" rows="3" 
+                                  placeholder="Опишите ваши симптомы или причину обращения..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-calendar-check me-2"></i>Подтвердить запись
+                        </button>
+                        <a href="{% url 'appointments:doctor_detail' slot.doctor.id %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Назад к расписанию
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
